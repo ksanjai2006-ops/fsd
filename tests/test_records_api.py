@@ -42,6 +42,10 @@ def test_full_crud_lifecycle_and_persistence(client):
     assert search_res.status_code == 200
     assert search_res.json()["total"] == 1
 
+    tag_search_res = client.get("/api/records", params={"search": "done"})
+    assert tag_search_res.status_code == 200
+    assert tag_search_res.json()["total"] == 1
+
     del_res = client.delete(f"/api/records/{record_id}")
     assert del_res.status_code == 204
 

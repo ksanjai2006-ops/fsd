@@ -74,6 +74,8 @@ export default function AIAssistant({
     } catch (err) {
       const message = err.userMessage || "Failed to get response from local AI.";
       setErrorMsg(message);
+      setMessages((prev) => prev.slice(0, -1));
+      setInput(trimmed);
       onToast(message, "danger");
     } finally {
       setSending(false);

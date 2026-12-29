@@ -3,7 +3,7 @@
 from typing import List, Optional, Tuple
 
 from fastapi import HTTPException, status
-from sqlalchemy import func, or_
+from sqlalchemy import String, cast, func, or_
 from sqlalchemy.orm import Session
 
 from app.models.record import Record
@@ -29,6 +29,7 @@ def list_records(
                 Record.title.ilike(pattern),
                 Record.description.ilike(pattern),
                 Record.category.ilike(pattern),
+                cast(Record.tags, String).ilike(pattern),
             )
         )
 
