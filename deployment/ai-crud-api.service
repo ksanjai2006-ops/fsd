@@ -1,0 +1,24 @@
+[Unit]
+Description=Local AI-Powered CRUD API (FastAPI + LangChain + Ollama)
+After=network.target ollama.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/ai-crud-project/backend
+EnvironmentFile=/opt/ai-crud-project/backend/.env
+ExecStart=/opt/ai-crud-project/backend/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ai-crud-api
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
